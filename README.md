@@ -1,4 +1,4 @@
-# Imthiyas Ibnu Ibrahim — Developer Portfolio
+# Imthiyas Ibnu Ibrahim — Portfolio
 
 A modern, full-stack personal developer portfolio showcasing my software engineering projects, technical stack, and freelance work. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Sanity CMS** for dynamic content management.
 
