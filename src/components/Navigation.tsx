@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
@@ -17,11 +18,13 @@ export default function Navigation() {
   }, []);
 
   const navLinks = [
-    { name: "Journey", href: "#journey" },
-    { name: "Engineering", href: "#engineering" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Ventures", href: "#ventures" },
-    { name: "Contact", href: "#contact" },
+    { name: "Journey", href: "/#journey" },
+    { name: "Engineering", href: "/#engineering" },
+    { name: "Upcoming", href: "/coming-projects" },
+    { name: "Portfolio", href: "/#portfolio" },
+    { name: "Startup", href: "/#startup" },
+    { name: "Ventures", href: "/#ventures" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -37,7 +40,7 @@ export default function Navigation() {
     >
       <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
+        <Link href="/" className="flex items-center gap-2 group">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -46,26 +49,26 @@ export default function Navigation() {
             <span className="text-foreground">Imthiyas</span>
             <span className="text-primary-500">.</span>
           </motion.div>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               className="text-sm font-medium text-foreground/80 hover:text-accent transition-colors relative group"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="ml-4 px-5 py-2.5 rounded-full bg-primary-600 hover:bg-primary-500 text-white text-sm font-medium transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)]"
           >
-            Let's Talk
-          </a>
+            Let&apos;s Talk
+          </Link>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -89,22 +92,22 @@ export default function Navigation() {
           >
             <nav className="flex flex-col container mx-auto px-6 py-6 gap-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   className="text-lg font-medium text-foreground/80 hover:text-accent py-2 border-b border-white/5"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 className="mt-4 px-5 py-3 rounded-xl bg-primary-600 text-white text-center font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Let's Talk
-              </a>
+                Let&apos;s Talk
+              </Link>
             </nav>
           </motion.div>
         )}
