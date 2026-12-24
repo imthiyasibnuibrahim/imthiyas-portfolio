@@ -15,6 +15,15 @@ export default function JourneyTimeline() {
 
   const journeyItems = [
     {
+      year: "Dec 2026",
+      title: "AWS Hackathon — Festive Surplus Run",
+      description:
+        "Built an AWS-powered perishable food rescue engine as a major milestone in my DevOps journey. Orchestrated expanding shelter alerts with AWS Step Functions, atomic DynamoDB conditional claims, Lambda & SNS workflows, and packaged both an Ubuntu 24.04 EC2 + Nginx systemd deployment and serverless AWS SAM IaC.",
+      icon: <Cloud className="w-6 h-6" />,
+      color: "from-amber-500 to-orange-600",
+      skills: ["AWS EC2", "Step Functions", "DynamoDB", "AWS SAM", "Nginx", "Lambda & SNS"],
+    },
+    {
       year: "2024",
       title: "Cloud & DevOps Focus",
       description: "Deep dive into AWS ecosystem. Building scalable CI/CD pipelines, containerizing applications with Docker, and provisioning infrastructure using Terraform.",

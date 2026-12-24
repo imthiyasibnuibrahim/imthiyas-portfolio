@@ -4,17 +4,23 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   Briefcase,
+  Cloud,
   ExternalLink,
   FileSearch,
+  Flame,
   Github,
   Languages,
+  Lock,
   Map,
   Navigation,
   Plane,
+  Radio,
   Search,
+  Server,
   Shield,
   ShieldCheck,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 
 interface ProjectFeature {
@@ -27,6 +33,7 @@ interface SoftwareProject {
   title: string;
   subtitle: string;
   description: string;
+  highlightBadge?: string;
   icon: ReactNode;
   features: ProjectFeature[];
   techStack: string[];
@@ -43,6 +50,140 @@ interface SoftwareProject {
 }
 
 const PROJECTS: SoftwareProject[] = [
+  {
+    title: "Festive Surplus Run",
+    subtitle: "Cloud Deadline Engine for Perishable Food Rescue",
+    highlightBadge: "Built on AWS · AWS Hackathon",
+    description:
+      "Built on AWS for my DevOps journey, Festive Surplus Run is a perishable-asset deadline engine for wedding food rescue. It uses Strands AI intake, AWS Step Functions escalation rings, and atomic DynamoDB claims to turn late-night surplus into verified NGO pickups.",
+    icon: <Flame className="w-6 h-6" />,
+    features: [
+      {
+        title: "Strands AI Intake",
+        description:
+          "Extracts meals, cook time, and venue from caterer text or voice while enforcing food-safety windows.",
+        icon: <Sparkles className="w-5 h-5" />,
+      },
+      {
+        title: "Step Functions Escalation",
+        description:
+          "Broadcasts expanding 3 km → 5 km → 8 km shelter alerts with 30-minute no-show auto-release.",
+        icon: <Radio className="w-5 h-5" />,
+      },
+      {
+        title: "Atomic DynamoDB Claims",
+        description:
+          "Uses conditional writes to prevent double-booking and generates a zero-login Driver Pickup Pass.",
+        icon: <Lock className="w-5 h-5" />,
+      },
+      {
+        title: "AWS EC2 & SAM DevOps",
+        description:
+          "Served via FastAPI + Nginx on Ubuntu EC2 alongside serverless AWS SAM IaC and a 17-test suite.",
+        icon: <Server className="w-5 h-5" />,
+      },
+    ],
+    techStack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "AWS EC2",
+      "Nginx",
+      "Step Functions",
+      "DynamoDB",
+      "AWS SAM",
+    ],
+    liveUrl: "http://13.203.219.51",
+    githubUrl: "https://github.com/imthiyasibnuibrahim/festive-surplus-run",
+    theme: {
+      badgeGradient: "from-amber-500 to-orange-600",
+      badgeShadow: "shadow-amber-500/20",
+      featureIconText: "text-amber-400",
+      primaryBtn: "bg-amber-500 hover:bg-amber-600 shadow-amber-500/25",
+      visualGlow: "from-amber-500/15",
+    },
+    visual: (
+      <motion.div
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.5 }}
+        className="relative z-10 w-full max-w-[280px] aspect-[1/2] rounded-[2.5rem] border-[6px] border-white/10 bg-background shadow-2xl overflow-hidden flex flex-col"
+      >
+        {/* App Header */}
+        <div className="h-16 border-b border-white/10 flex items-center justify-between px-5 bg-white/5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center">
+              <Flame className="w-4 h-4 text-amber-400" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-foreground leading-none">
+                Surplus Run
+              </p>
+              <p className="text-[10px] text-foreground/50 mt-0.5">
+                Deadline Engine
+              </p>
+            </div>
+          </div>
+          <div className="px-2 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[10px] font-semibold text-amber-300">
+            AWS
+          </div>
+        </div>
+        {/* Step Functions & Escalation Area */}
+        <div className="flex-1 bg-[#0a0a0a] relative overflow-hidden p-4 flex flex-col gap-3">
+          {/* Escalation Ring Card */}
+          <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-3.5">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                Step Functions
+              </span>
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            </div>
+            <p className="text-sm font-bold text-foreground mb-1">
+              3 km → 5 km → 8 km
+            </p>
+            <p className="text-[11px] text-foreground/65">
+              T+15m Shelter Ring Active
+            </p>
+          </div>
+
+          {/* Atomic Claim & AI Intake */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <Lock className="w-4 h-4 text-amber-400 mb-2" />
+              <p className="text-[11px] font-bold text-foreground mb-0.5">
+                DynamoDB
+              </p>
+              <p className="text-[10px] text-emerald-400">Atomic Claim</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <Sparkles className="w-4 h-4 text-orange-400 mb-2" />
+              <p className="text-[11px] font-bold text-foreground mb-0.5">
+                Strands AI
+              </p>
+              <p className="text-[10px] text-foreground/55">Safety Gate</p>
+            </div>
+          </div>
+
+          {/* EC2 + SAM DevOps Footer Card */}
+          <div className="mt-auto rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 p-3.5 flex flex-col gap-1.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Cloud className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[11px] font-bold text-foreground">
+                  EC2 · Nginx · SAM
+                </span>
+              </div>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                17 Tests
+              </span>
+            </div>
+            <p className="text-[10px] text-foreground/65 leading-relaxed">
+              4-persona rescue flow &amp; zero-login Driver Pickup Pass.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    ),
+  },
   {
     title: "CampusNav",
     subtitle: "Indoor Mapping & Navigation App",
@@ -298,18 +439,26 @@ export default function SoftwareProjects() {
             >
               {/* Content Side */}
               <div className="w-full lg:w-3/5 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-6">
-                  <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.theme.badgeGradient} flex items-center justify-center shadow-lg ${project.theme.badgeShadow} text-white shrink-0`}
-                  >
-                    {project.icon}
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.theme.badgeGradient} flex items-center justify-center shadow-lg ${project.theme.badgeShadow} text-white shrink-0`}
+                    >
+                      {project.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-3xl font-bold">{project.title}</h3>
+                      <p className="text-foreground/50 text-sm font-medium">
+                        {project.subtitle}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-3xl font-bold">{project.title}</h3>
-                    <p className="text-foreground/50 text-sm font-medium">
-                      {project.subtitle}
-                    </p>
-                  </div>
+                  {project.highlightBadge && (
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
+                      <Cloud className="w-3.5 h-3.5" />
+                      {project.highlightBadge}
+                    </span>
+                  )}
                 </div>
 
                 <p className="text-foreground/80 text-lg leading-relaxed mb-8">
