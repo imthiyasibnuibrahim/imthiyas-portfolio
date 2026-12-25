@@ -156,65 +156,60 @@ export default function AgriBotShowcase({
 }: AgriBotShowcaseProps) {
   const isFull = variant === "full";
 
-  return (
-    <section
-      id="coming-projects"
-      className={`${
-        isFull ? "pt-32 pb-24" : "py-24 border-t border-white/5"
-      } relative bg-background overflow-hidden`}
-    >
-      {/* Ambient Botanical Glow */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-lime-500/10 rounded-full blur-[130px] -translate-y-1/3 translate-x-1/3 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
+  const content = (
+    <>
+      {isFull && (
+        <div className="mb-8">
+          <Link
+            href="/#engineering"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground/60 hover:text-lime-400 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Portfolio
+          </Link>
+        </div>
+      )}
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        {isFull && (
-          <div className="mb-8">
+      {/* Section Heading */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="text-center mb-12"
+      >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-500/10 border border-lime-500/20 text-lime-400 text-sm font-semibold mb-6">
+          <span className="w-2 h-2 rounded-full bg-lime-400 animate-pulse" />
+          Coming Soon · In Development (v2.0 Prototype)
+        </div>
+        {isFull ? (
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">
+            Upcoming{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-400">
+              Projects
+            </span>
+          </h1>
+        ) : (
+          <h3 className="text-3xl md:text-4xl font-bold mb-4">
             <Link
-              href="/#coming-projects"
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground/60 hover:text-lime-400 transition-colors"
+              href="/coming-projects"
+              className="inline-flex items-center gap-3 group hover:opacity-90 transition-opacity"
             >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Portfolio
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-400">
+                Upcoming
+              </span>
+              <ArrowRight className="w-6 h-6 text-lime-400 group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </h3>
         )}
+        <p className="text-foreground/70 max-w-2xl mx-auto text-lg">
+          An inside look at what I&apos;m actively engineering next—combining
+          multi-agent AI systems, offline-first PWAs, and geospatial
+          infrastructure.
+        </p>
+      </motion.div>
 
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-500/10 border border-lime-500/20 text-lime-400 text-sm font-semibold mb-6">
-            <span className="w-2 h-2 rounded-full bg-lime-400 animate-pulse" />
-            Coming Soon · In Development (v2.0 Prototype)
-          </div>
-          {isFull ? (
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">
-              Upcoming{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-400">
-                Projects
-              </span>
-            </h1>
-          ) : (
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Coming{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-400">
-                Soon
-              </span>
-            </h2>
-          )}
-          <p className="text-foreground/70 max-w-2xl mx-auto text-lg">
-            An inside look at what I&apos;m actively engineering next—combining
-            multi-agent AI systems, offline-first PWAs, and geospatial
-            infrastructure.
-          </p>
-        </motion.div>
-
-        {/* CampusNav-Style Split Card */}
+      {/* CampusNav-Style Split Card */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -592,6 +587,28 @@ export default function AgriBotShowcase({
             </div>
           </div>
         )}
+    </>
+  );
+
+  if (!isFull) {
+    return (
+      <div id="coming-projects" className="mt-24 pt-20 border-t border-white/10">
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      id="coming-projects"
+      className="pt-32 pb-24 relative bg-background overflow-hidden"
+    >
+      {/* Ambient Botanical Glow */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-lime-500/10 rounded-full blur-[130px] -translate-y-1/3 translate-x-1/3 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
+
+      <div className="container mx-auto px-6 md:px-12 relative z-10">
+        {content}
       </div>
     </section>
   );

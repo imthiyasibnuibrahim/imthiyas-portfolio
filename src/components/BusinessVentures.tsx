@@ -78,9 +78,9 @@ export default function BusinessVentures() {
                   <ShoppingBag className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">Personalized Framing Business</h3>
+                  <h3 className="text-xl font-bold mb-2">Frame Wonders (Personalized Framing)</h3>
                   <p className="text-foreground/60 text-sm leading-relaxed">
-                    Founded and scaled a custom framing venture. Managing the entire operational pipeline from customer acquisition to product delivery and satisfaction.
+                    Founded and scaled a custom framing and gifting venture under Sanu Weddings &amp; Media, managing branding, AI photo restoration, six-color printing, and product delivery.
                   </p>
                 </div>
               </div>

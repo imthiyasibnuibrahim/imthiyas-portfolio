@@ -1,7 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import AgriBotShowcase from "@/components/AgriBotShowcase";
 import {
   Briefcase,
   Cloud,
@@ -12,13 +14,11 @@ import {
   Languages,
   Lock,
   Map,
-  Navigation,
   Plane,
   Radio,
   Search,
   Server,
   Shield,
-  ShieldCheck,
   Smartphone,
   Sparkles,
 } from "lucide-react";
@@ -34,6 +34,8 @@ interface SoftwareProject {
   subtitle: string;
   description: string;
   highlightBadge?: string;
+  logoSrc?: string;
+  logoContainerClass?: string;
   icon: ReactNode;
   features: ProjectFeature[];
   techStack: string[];
@@ -187,9 +189,11 @@ const PROJECTS: SoftwareProject[] = [
   {
     title: "CampusNav",
     subtitle: "Indoor Mapping & Navigation App",
+    logoSrc: "/logos/campusnav.png",
+    logoContainerClass: "bg-[#1a56db]",
     description:
       'CampusNav is a modern, cross-platform indoor mapping and campus navigation application. It provides an intuitive "digital twin" of a campus, helping students, staff, and visitors seamlessly locate classrooms, labs, offices, and facilities.',
-    icon: <Navigation className="w-6 h-6" />,
+    icon: <Map className="w-6 h-6" />,
     features: [
       {
         title: "Interactive Map",
@@ -243,8 +247,14 @@ const PROJECTS: SoftwareProject[] = [
       >
         {/* App Header */}
         <div className="h-16 border-b border-white/10 flex items-center px-6 gap-3 bg-white/5">
-          <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <Navigation className="w-4 h-4 text-emerald-400" />
+          <div className="w-9 h-9 rounded-xl bg-[#1a56db] overflow-hidden flex items-center justify-center shrink-0">
+            <Image
+              src="/logos/campusnav.png"
+              alt="CampusNav logo"
+              width={36}
+              height={36}
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="h-2 w-24 bg-white/20 rounded-full" />
         </div>
@@ -279,9 +289,11 @@ const PROJECTS: SoftwareProject[] = [
   {
     title: "TravelGuard",
     subtitle: "AI-Powered Gulf Emigration & Travel Safety Assistant",
+    logoSrc: "/logos/travelguard.jpg",
+    logoContainerClass: "bg-white p-1",
     description:
       "TravelGuard is a trilingual, AI-powered pre-departure and transit safety web application built for first-time emigrants and travelers moving from Kerala & India to Gulf countries (UAE focus). Grounded in official MEA eMigrate, NORKA-Roots, UAE MOHAP, and UAE Labour Law guidelines, it protects travelers from recruitment scams, illegal employment contracts, and prohibited luggage items before they fly.",
-    icon: <ShieldCheck className="w-6 h-6" />,
+    icon: <Shield className="w-6 h-6" />,
     features: [
       {
         title: "Offer & Contract Analyzer",
@@ -338,8 +350,14 @@ const PROJECTS: SoftwareProject[] = [
         {/* App Header */}
         <div className="h-16 border-b border-white/10 flex items-center justify-between px-5 bg-white/5">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-sky-500/20 flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4 text-sky-400" />
+            <div className="w-9 h-9 rounded-xl bg-white p-0.5 overflow-hidden flex items-center justify-center shrink-0">
+              <Image
+                src="/logos/travelguard.jpg"
+                alt="TravelGuard logo"
+                width={36}
+                height={36}
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="h-2 w-20 bg-white/20 rounded-full" />
           </div>
@@ -441,11 +459,25 @@ export default function SoftwareProjects() {
               <div className="w-full lg:w-3/5 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <div
-                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.theme.badgeGradient} flex items-center justify-center shadow-lg ${project.theme.badgeShadow} text-white shrink-0`}
-                    >
-                      {project.icon}
-                    </div>
+                    {project.logoSrc ? (
+                      <div
+                        className={`w-12 h-12 rounded-2xl ${project.logoContainerClass ?? "bg-white p-1"} flex items-center justify-center shadow-lg ${project.theme.badgeShadow} overflow-hidden shrink-0`}
+                      >
+                        <Image
+                          src={project.logoSrc}
+                          alt={`${project.title} logo`}
+                          width={48}
+                          height={48}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${project.theme.badgeGradient} flex items-center justify-center shadow-lg ${project.theme.badgeShadow} text-white shrink-0`}
+                      >
+                        {project.icon}
+                      </div>
+                    )}
                     <div>
                       <h3 className="text-3xl font-bold">{project.title}</h3>
                       <p className="text-foreground/50 text-sm font-medium">
@@ -533,6 +565,9 @@ export default function SoftwareProjects() {
             </motion.div>
           ))}
         </div>
+
+        {/* Upcoming Projects Subsection inside Engineering */}
+        <AgriBotShowcase variant="compact" />
       </div>
     </section>
   );

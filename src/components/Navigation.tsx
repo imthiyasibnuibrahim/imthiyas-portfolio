@@ -20,10 +20,10 @@ export default function Navigation() {
   const navLinks = [
     { name: "Journey", href: "/#journey" },
     { name: "Engineering", href: "/#engineering" },
-    { name: "Upcoming", href: "/coming-projects" },
-    { name: "Portfolio", href: "/#portfolio" },
-    { name: "Startup", href: "/#startup" },
+    { name: "Paid Projects", href: "/#paid-projects" },
+    { name: "Startups", href: "/#startup" },
     { name: "Ventures", href: "/#ventures" },
+    { name: "Portfolio", href: "/#portfolio" },
     { name: "Contact", href: "/#contact" },
   ];
 
@@ -52,7 +52,7 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <Link
               key={link.name}
