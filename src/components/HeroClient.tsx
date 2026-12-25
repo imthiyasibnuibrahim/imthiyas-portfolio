@@ -88,15 +88,11 @@ export default function HeroClient({ settings }: { settings?: any }) {
             <motion.a 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              href={settings?.resumeUrl || "#"} 
+              href="/Imthiyas_Ibnu_Ibrahim_Resume.pdf"
+              download="Imthiyas_Ibnu_Ibrahim_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-foreground font-semibold transition-all flex items-center gap-2 backdrop-blur-sm"
-              target="_blank" rel="noopener noreferrer"
-              onClick={(e) => {
-                if (!settings?.resumeUrl) {
-                  e.preventDefault();
-                  alert("Please upload your resume in the Sanity Global Site Settings panel.");
-                }
-              }}
             >
               <Download size={18} />
               Resume
